@@ -19,3 +19,6 @@ if ($nilai1 >= 90) {
 } else {
     echo "Nilai E";
 }
+
+$materi = ["PHP", "JavaScript", "Python", "Java", "C++"];
+echo "\nMateri yang dipelajari: " . implode(", ", $materi) . "\n";
