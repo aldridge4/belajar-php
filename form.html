@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form</title>
+</head>
+
+<body>
+    <h2>Contoh GET (Pencarian via URL)</h2>
+    <form action="form_latihan.php" method="GET">
+        <input type="text" name="cari" placeholder="Ketik kata kunci...">
+        <button type="submit">Cari (GET)</button>
+    </form>
+
+    <hr>
+
+    <h2>Contoh POST (Kirim Data Form)</h2>
+    <form action="latihan.php" method="POST">
+        <label>Nama:</label><br>
+        <input type="text" name="nama" placeholder="Nama kamu"><br><br>
+
+        <label>Materi:</label><br>
+        <input type="text" name="materi" placeholder="Contoh: PHP & HTTP"><br><br>
+
+        <button type="submit">Kirim (POST)</button>
+    </form>
+</body>
+
+</html>

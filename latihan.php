@@ -1,24 +1,47 @@
 <?php
+$hasilPesan = "";
 
-echo "Masukkan Nama Kamu: ";
-$nama = trim(fgets(STDIN));
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $nama = trim($_POST["nama"] ?? "");
+    $materi = trim($_POST["materi"] ?? "");
 
-echo "Masukkan Nilai Pertama: ";
-$nilai1 = (int) trim(fgets(STDIN));
-
-echo "Nama Kamu: $nama\n";
-
-if ($nilai1 >= 90) {
-    echo "Nilai A";
-} elseif ($nilai1 >= 80) {
-    echo "Nilai B";
-} elseif ($nilai1 >= 70) {
-    echo "Nilai C";
-} elseif ($nilai1 >= 60) {
-    echo "Nilai D";
-} else {
-    echo "Nilai E";
+    if ($nama !== "" && $materi !== "") {
+        $hasilPesan = "Halo " . htmlspecialchars($nama) . ", kamu memilih belajar " . htmlspecialchars($materi) . " (dikirim lewat POST).";
+    } else {
+        $hasilPesan = "Silakan isi nama dan materi terlebih dahulu.";
+    }
+} elseif (isset($_GET["cari"]) && $_GET["cari"] !== "") {
+    $hasilPesan = "Hasil pencarian GET untuk: " . htmlspecialchars($_GET["cari"]);
 }
+?>
+<?php
+$hasilPesan = "";
 
-$materi = ["PHP", "JavaScript", "Python", "Java", "C++"];
-echo "\nMateri yang dipelajari: " . implode(", ", $materi) . "\n";
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $nama = trim($_POST["nama"] ?? "");
+    $materi = trim($_POST["materi"] ?? "");
+
+    if ($nama !== "" && $materi !== "") {
+        $hasilPesan = "Halo " . htmlspecialchars($nama) . ", kamu memilih belajar " . htmlspecialchars($materi) . " (dikirim lewat POST).";
+    } else {
+        $hasilPesan = "Silakan isi nama dan materi terlebih dahulu.";
+    }
+} elseif (isset($_GET["cari"]) && $_GET["cari"] !== "") {
+    $hasilPesan = "Hasil pencarian GET untuk: " . htmlspecialchars($_GET["cari"]);
+}
+?>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Hasil Latihan</title>
+</head>
+<body>
+    <?php if ($hasilPesan !== ""): ?>
+    <p><?= $hasilPesan ?></p>
+    <?php else: ?>
+    <p>Belum ada data yang dikirim.</p>
+    <?php endif; ?>
+</body>
+</html>
